@@ -6,6 +6,7 @@ def truncate(text: str, width: int) -> str:
 
     Text that already fits is returned unchanged. Longer text is cut to
     ``width - 1`` characters followed by a single ellipsis (U+2026).
+    When *width* is 1 and *text* is longer, the result is only the ellipsis.
     Raises ValueError if *text* is not a str, *width* is not a non-bool int,
     or *width* is less than 1.
     """
