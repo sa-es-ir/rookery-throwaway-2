@@ -18,6 +18,11 @@ class TruncateTests(unittest.TestCase):
         self.assertEqual(len(result), 5)
         self.assertEqual(result.count("…"), 1)
 
+    def test_emoji_text_truncated_by_code_points(self):
+        result = truncate("a😀bc", 3)
+        self.assertEqual(result, "a😀…")
+        self.assertEqual(len(result), 3)
+
     def test_width_one_yields_only_ellipsis(self):
         self.assertEqual(truncate("hello", 1), "…")
 
