@@ -28,6 +28,7 @@ class TruncateTests(unittest.TestCase):
     def test_custom_suffix(self):
         self.assertEqual(truncate("hello world", 9, suffix="!"), "hello!")
         self.assertEqual(truncate("hello world", 5, suffix=""), "hello")
+        self.assertEqual(truncate("a b", 2, suffix=""), "a")
 
     def test_width_shorter_than_suffix(self):
         with self.assertRaises(ValueError):
